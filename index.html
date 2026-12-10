@@ -145,13 +145,13 @@
                                 <!-- Foto Utama (Memuat dari localStorage jika tersimpan, atau file IMG_20260723_222824_3.jpg) -->
                                 <img 
                                     id="profile-photo" 
-                                    src="IMG_20260723_222824_3.jpg" 
+                                    src="IMG_20260723_222824.png" 
                                     alt="Foto Profil Ibnu Maulana Dwi Putra" 
                                     class="w-full h-full object-cover object-top"
                                     onerror="handlePhotoFallback(this)"
                                 >
                                 <!-- Tombol Unggah Foto Lokal (Muncul saat hover untuk mengganti foto langsung di browser) -->
-                                <label for="photo-upload" title="Pilih file foto IMG_20260723_222824_3.jpg dari perangkat" class="absolute inset-0 bg-navy/65 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium cursor-pointer p-3 text-center">
+                                <label for="photo-upload" title="Pilih file foto IMG_20260723_222824.png dari perangkat" class="absolute inset-0 bg-navy/65 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium cursor-pointer p-3 text-center">
                                     <i class="fa-solid fa-camera text-lg mb-1"></i>
                                     <span>Pasang / Ganti Foto</span>
                                 </label>
@@ -170,7 +170,7 @@
                                 <span>Reset Foto Tersimpan</span>
                             </button>
                             <p id="photo-hint" class="hidden mt-1.5 text-[11px] text-slate-400">
-                                Simpan <code class="text-slate-600">IMG_20260723_222824_3.jpg</code> satu folder dengan HTML atau klik foto untuk memilih file.
+                                Simpan <code class="text-slate-600">IMG_20260723_222824.png</code> satu folder dengan HTML atau klik foto untuk memilih file.
                             </p>
                         </div>
                     </div>
@@ -765,7 +765,7 @@
             }
         });
 
-        // Fallback berjenjang: IMG_20260723_222824_3.jpg -> IMG_20260723_222824_2.jpg -> IMG_20260723_222824.jpg -> Avatar Formal Latar Merah
+        // Fallback berjenjang: IMG_20260723_222824.png -> IMG_20260723_222824_2.jpg -> IMG_20260723_222824.jpg -> Avatar Formal Latar Merah
         function handlePhotoFallback(imgElement) {
             const step = Number(imgElement.dataset.fallbackStep || '0');
             if (step === 0) {
@@ -852,7 +852,7 @@
             const img = document.getElementById('profile-photo');
             delete img.dataset.fallbackStep;
             img.onerror = function() { handlePhotoFallback(this); };
-            img.src = 'IMG_20260723_222824_3.jpg';
+            img.src = 'IMG_20260723_222824.png';
             const resetBtn = document.getElementById('reset-photo-btn');
             if (resetBtn) resetBtn.classList.add('hidden');
             showToast('Foto dikembalikan ke pengaturan default.');
