@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibnu Maulana Dwi Putra — Portofolio | Sistem Informasi, Data & IT Support</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        royal: '#2563EB',
+                        royalDark: '#1D4ED8',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Notifikasi Toast (Pengganti Alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-navy text-white px-5 py-3.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navigasi Utama -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand / Logo -->
+                <a href="#beranda" class="font-heading font-extrabold text-xl tracking-tight text-navy flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-royal text-white flex items-center justify-center text-sm font-bold shadow-sm">IM</span>
+                    <span>Ibnu Maulana<span class="text-royal">.</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#proyek" class="hover:text-royal transition-colors">Proyek</a>
+                    <a href="#keahlian" class="hover:text-royal transition-colors">Keahlian</a>
+                    <a href="#pengalaman" class="hover:text-royal transition-colors">Pengalaman &amp; Sertifikat</a>
+                    <a href="#kontak" class="px-4 py-2 rounded-xl bg-navy text-white hover:bg-royal transition-colors shadow-sm">Hubungi Saya</a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#proyek" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Proyek Unggulan</a>
+            <a href="#keahlian" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Keahlian &amp; Tools</a>
+            <a href="#pengalaman" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Pengalaman &amp; Sertifikat</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-xl text-base font-medium bg-royal text-white text-center mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section + Foto Profil -->
+    <section id="beranda" class="relative overflow-hidden bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Profil & CTA -->
+                <div class="lg:col-span-8 order-2 lg:order-1">
+                    <!-- Badge Status Kesiapan Kerja -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal text-xs sm:text-sm font-semibold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Siap Berkontribusi • Terbuka untuk Peluang Kerja &amp; Tim Teknis
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-navy tracking-tight leading-tight">
+                        Ibnu Maulana Dwi Putra
+                    </h1>
+                    
+                    <p class="mt-2.5 text-base sm:text-xl font-heading font-semibold text-royal">
+                        Fresh Graduate Sistem Informasi | IT Support, System &amp; Data | Web3
+                    </p>
+
+                    <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                        Lulusan <strong>S1 Sistem Informasi — Universitas Insan Pembangunan Indonesia (IPK 3,51)</strong> dengan pemahaman pengembangan web dan aplikasi (<strong>HTML, CSS, JavaScript, Kotlin</strong>) serta pengolahan data/sentimen berbasis teks (<strong>Naïve Bayes, RapidMiner, Python</strong>). Terbiasa menyusun alur sistem, melakukan <em>debugging</em>, serta teliti dalam pemeriksaan kualitas dan pelaporan operasional.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                        <a href="#proyek" class="px-5 py-3 rounded-xl bg-royal hover:bg-royalDark text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center gap-2">
+                            <span>Lihat Proyek</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <button onclick="openCVModal()" class="px-5 py-3 rounded-xl bg-navy hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Ringkasan Profil</span>
+                        </button>
+                        <a href="https://wa.me/6285133078960" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Tautan Sosial & Kredensial (Tanpa LinkedIn) -->
+                    <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500">
+                        <span class="font-semibold text-slate-700">Terhubung:</span>
+                        <a href="https://github.com/IbnuKusnandar" target="_blank" rel="noopener noreferrer" class="hover:text-royal transition-colors flex items-center gap-1.5 font-medium text-slate-700">
+                            <i class="fa-brands fa-github text-base text-navy"></i>
+                            <span>github.com/IbnuKusnandar</span>
+                        </a>
+                        <button onclick="copyText('ibnumaulandwip@gmail.com', 'Alamat email berhasil disalin!')" class="hover:text-royal transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-envelope text-base text-royal"></i>
+                            <span>ibnumaulandwip@gmail.com</span>
+                        </button>
+                        <a href="https://www.instagram.com/ibnmlndwp_/" target="_blank" rel="noopener noreferrer" class="hover:text-royal transition-colors flex items-center gap-1.5">
+                            <i class="fa-brands fa-instagram text-base text-pink-600"></i>
+                            <span>@ibnmlndwp_</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Bingkai Foto Profil Formal -->
+                <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center">
+                    <div class="relative group">
+                        <!-- Bingkai Lingkaran & Ring Modern -->
+                        <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full p-2 bg-gradient-to-tr from-royal via-blue-400 to-slate-200 shadow-xl">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-red-800 relative flex items-center justify-center border-4 border-white">
+                                <!-- Foto Utama (Memuat dari localStorage jika tersimpan, atau file IMG_20260723_222824_3.jpg) -->
+                                <img 
+                                    id="profile-photo" 
+                                    src="IMG_20260723_222824_3.jpg" 
+                                    alt="Foto Profil Ibnu Maulana Dwi Putra" 
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="handlePhotoFallback(this)"
+                                >
+                                <!-- Tombol Unggah Foto Lokal (Muncul saat hover untuk mengganti foto langsung di browser) -->
+                                <label for="photo-upload" title="Pilih file foto IMG_20260723_222824_3.jpg dari perangkat" class="absolute inset-0 bg-navy/65 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium cursor-pointer p-3 text-center">
+                                    <i class="fa-solid fa-camera text-lg mb-1"></i>
+                                    <span>Pasang / Ganti Foto</span>
+                                </label>
+                                <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="previewUploadedPhoto(event)">
+                            </div>
+                        </div>
+
+                        <!-- Badge Kampus / Lokasi & Kontrol Reset Foto -->
+                        <div class="mt-3 text-center flex flex-col items-center">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">
+                                <i class="fa-solid fa-location-dot text-royal"></i>
+                                Tangerang, Banten
+                            </span>
+                            <button id="reset-photo-btn" onclick="resetSavedPhoto()" class="hidden mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 text-[11px] font-medium transition-colors">
+                                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                                <span>Reset Foto Tersimpan</span>
+                            </button>
+                            <p id="photo-hint" class="hidden mt-1.5 text-[11px] text-slate-400">
+                                Simpan <code class="text-slate-600">IMG_20260723_222824_3.jpg</code> satu folder dengan HTML atau klik foto untuk memilih file.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Key Highlights / Metrics Strip -->
+    <section class="bg-navy text-white py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5">
+                    <div class="text-2xl sm:text-3xl font-heading font-extrabold text-blue-400">3.51 <span class="text-sm font-normal text-slate-400">/ 4.00</span></div>
+                    <div class="mt-1 text-sm font-medium text-slate-200">IPK S1 Sistem Informasi</div>
+                    <div class="mt-0.5 text-xs text-slate-400">UNIPI Tangerang (2022–2026)</div>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5">
+                    <div class="text-2xl sm:text-3xl font-heading font-extrabold text-amber-400">Juara 3</div>
+                    <div class="mt-1 text-sm font-medium text-slate-200">Proposal Ide Bisnis</div>
+                    <div class="mt-0.5 text-xs text-slate-400">Tim "NGE FRUIT" • UNIPI (2026)</div>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5">
+                    <div class="text-2xl sm:text-3xl font-heading font-extrabold text-emerald-400">BNSP Prep</div>
+                    <div class="mt-1 text-sm font-medium text-slate-200">Sertifikat Data Analyst</div>
+                    <div class="mt-0.5 text-xs text-slate-400">YEC.CO.ID • No. 00175072</div>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5">
+                    <div class="text-2xl sm:text-3xl font-heading font-extrabold text-blue-400">QC &amp; HMSI</div>
+                    <div class="mt-1 text-sm font-medium text-slate-200">PT Kindalin &amp; Organisasi</div>
+                    <div class="mt-0.5 text-xs text-slate-400">Ketelitian operasional &amp; tim</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Featured Projects Section -->
+    <section id="proyek" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-royal">Portofolio Karya</span>
+                <h2 class="mt-1 font-heading text-2xl sm:text-4xl font-extrabold text-navy">Proyek &amp; Karya Unggulan</h2>
+                <p class="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
+                    Rekam jejak penerapan analisis data teks, pengembangan aplikasi web/mobile, serta perancangan ide bisnis digital.
+                </p>
+            </div>
+
+            <!-- Filter Kategori Interaktif -->
+            <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl self-start">
+                <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-navy shadow-sm transition-all">
+                    Semua
+                </button>
+                <button onclick="filterProjects('data')" data-filter="data" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy transition-all">
+                    Data &amp; Analisis
+                </button>
+                <button onclick="filterProjects('dev')" data-filter="dev" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy transition-all">
+                    Web, App &amp; Bisnis
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Kartu Proyek -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            
+            <!-- Proyek 1: Skripsi Analisis Sentimen -->
+            <article data-category="data" class="project-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-slate-900 via-blue-950 to-royal p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
+                            Tugas Akhir • Text Mining
+                        </span>
+                        <i class="fa-solid fa-chart-pie text-white/30 text-3xl"></i>
+                    </div>
+                    <div class="z-10">
+                        <p class="text-xs text-blue-200 font-medium">Data Analytics • Naïve Bayes</p>
+                        <h3 class="text-white font-heading font-bold text-lg leading-snug mt-0.5">Analisis Sentimen Media Sosial Terhadap Aset Kripto</h3>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Mengolah dataset opini media sosial terkait aset kripto menggunakan metode <em>text mining</em> dan algoritma <strong>Naïve Bayes</strong> untuk mengklasifikasikan sentimen publik secara terukur.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Text Mining</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Naïve Bayes</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">RapidMiner</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Python</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-500">Fokus Tugas Akhir S1</span>
+                        <button onclick="openProjectModal('sentiment')" class="text-sm font-semibold text-royal hover:text-royalDark flex items-center gap-1.5 py-1">
+                            <span>Detail Metodologi</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Proyek 2: Proposal Ide Bisnis NGE FRUIT (Juara 3) -->
+            <article data-category="dev" class="project-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-amber-900 via-orange-800 to-amber-600 p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy text-amber-200"></i> Juara 3 UNIPI
+                        </span>
+                        <i class="fa-solid fa-lightbulb text-white/30 text-3xl"></i>
+                    </div>
+                    <div class="z-10">
+                        <p class="text-xs text-amber-100 font-medium">Technopreneurship • Januari 2026</p>
+                        <h3 class="text-white font-heading font-bold text-lg leading-snug mt-0.5">Proposal Ide Bisnis &amp; Konsep Digital "NGE FRUIT"</h3>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Meraih penghargaan <strong>Juara 3 Lomba Proposal Ide Bisnis</strong> dalam mata kuliah Technopreneurship di Universitas Insan Pembangunan Indonesia (UNIPI) atas konsep bisnis inovatif <strong>NGE FRUIT</strong>.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium">Business Model</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Technopreneurship</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Pitching</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-amber-700">12 Januari 2026</span>
+                        <button onclick="openProjectModal('ngefruit')" class="text-sm font-semibold text-royal hover:text-royalDark flex items-center gap-1.5 py-1">
+                            <span>Detail Prestasi</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Proyek 3: Proyek Web & Aplikasi Dasar -->
+            <article data-category="dev" class="project-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-blue-700 via-royal to-sky-600 p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-semibold">
+                            Web &amp; Mobile Development
+                        </span>
+                        <i class="fa-solid fa-laptop-code text-white/30 text-3xl"></i>
+                    </div>
+                    <div class="z-10">
+                        <p class="text-xs text-blue-100 font-medium">Frontend &amp; Cloud Integration</p>
+                        <h3 class="text-white font-heading font-bold text-lg leading-snug mt-0.5">Pengembangan Proyek Web &amp; Aplikasi Mobile</h3>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menyusun struktur halaman dan fitur aplikasi berbasis web serta mobile menggunakan <strong>HTML, CSS, JavaScript, dan Kotlin</strong> dengan alur pengembangan terstruktur dan integrasi <strong>Firebase Firestore</strong>.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">HTML/CSS/JS</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Kotlin</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Firebase Firestore</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">VB.NET</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-500">Web &amp; Android Basic</span>
+                        <button onclick="openProjectModal('webapp')" class="text-sm font-semibold text-royal hover:text-royalDark flex items-center gap-1.5 py-1">
+                            <span>Detail Teknis</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 4. Skills & Tools Section -->
+    <section id="keahlian" class="bg-white py-16 sm:py-24 border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-royal">Kompetensi Teknis</span>
+                <h2 class="mt-1 font-heading text-2xl sm:text-4xl font-extrabold text-navy">Keahlian &amp; Perangkat</h2>
+                <p class="mt-2 text-slate-600 text-sm sm:text-base">
+                    Keterampilan analisis data, pemrograman dasar, administrasi sistem, dan ketelitian kontrol kualitas operasional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Kategori 1: Data & Analytics -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90">
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-royal flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-navy">Data &amp; Perangkat Lunak</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">Pengolahan data, text mining &amp; pelaporan</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-brain text-indigo-600 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">Text Mining (Naïve Bayes)</div>
+                                <div class="text-xs text-slate-500">Analisis sentimen &amp; klasifikasi</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-diagram-project text-orange-600 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">RapidMiner</div>
+                                <div class="text-xs text-slate-500">Pemodelan &amp; evaluasi data</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-brands fa-python text-royal text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">Python &amp; Excel Basic</div>
+                                <div class="text-xs text-slate-500">Fungsi data &amp; Business Intelligence</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-file-lines text-emerald-600 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">Microsoft Office</div>
+                                <div class="text-xs text-slate-500">Pencatatan &amp; laporan analisis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Pemrograman & Sistem -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90">
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-navy">Pemrograman &amp; Sistem</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">Pengembangan web, mobile &amp; debugging</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-brands fa-js text-amber-500 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">HTML, CSS &amp; JavaScript</div>
+                                <div class="text-xs text-slate-500">Struktur &amp; tampilan web</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-mobile-screen text-purple-600 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">Kotlin &amp; VB.NET</div>
+                                <div class="text-xs text-slate-500">Aplikasi mobile &amp; desktop</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-database text-amber-600 text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">Firebase Firestore</div>
+                                <div class="text-xs text-slate-500">Basis data cloud aplikasi</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-center gap-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-royal text-lg w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-semibold text-navy">AI-Assisted Coding</div>
+                                <div class="text-xs text-slate-500">Alur sistem &amp; debugging terstruktur</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Experience, Awards & Certifications Section -->
+    <section id="pengalaman" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-royal">Rekam Jejak &amp; Kredensial</span>
+            <h2 class="mt-1 font-heading text-2xl sm:text-4xl font-extrabold text-navy">Pengalaman, Penghargaan &amp; Sertifikat</h2>
+            <p class="mt-2 text-slate-600 text-sm sm:text-base">
+                Pengalaman kerja operasional, keaktifan organisasi kemahasiswaan, prestasi lomba bisnis, dan sertifikasi kompetensi data.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Kolom Kiri: Pengalaman Kerja, Organisasi & Pendidikan -->
+            <div>
+                <h3 class="font-heading text-lg font-bold text-navy mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-royal"></i>
+                    <span>Pengalaman Kerja, Organisasi &amp; Pendidikan</span>
+                </h3>
+
+                <div class="relative border-l-2 border-blue-200 pl-6 space-y-6 ml-2">
+                    <!-- Item 1: PT Kindalin -->
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
+                        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-wrap justify-between items-start gap-2">
+                                <h4 class="font-heading font-bold text-navy text-base sm:text-lg">Quality Control Gudang (Pelatihan / Operasional)</h4>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Nov 2026 – Sekarang</span>
+                            </div>
+                            <p class="text-sm font-semibold text-royal mt-0.5">PT Kindalin</p>
+                            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                                <li>Melakukan pengecekan kualitas, kelengkapan, dan kondisi fisik barang di area gudang sesuai standar yang berlaku.</li>
+                                <li>Memisahkan barang yang tidak sesuai standar (<em>reject</em>/cacat) serta membantu pencatatan dan pelaporan hasil pemeriksaan barang secara teliti.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: HMSI UNIPI -->
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-royal ring-4 ring-blue-100"></span>
+                        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-wrap justify-between items-start gap-2">
+                                <h4 class="font-heading font-bold text-navy text-base sm:text-lg">Himpunan Mahasiswa Sistem Informasi (HMSI)</h4>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-royal text-xs font-semibold">Mei 2024 – Jun 2025</span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700 mt-0.5">Divisi Kominfo • Universitas Insan Pembangunan Indonesia (UNIPI)</p>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Terlibat aktif dalam koordinasi kegiatan, publikasi informasi digital, dan pelaksanaan agenda maupun workshop kemahasiswaan bersama tim.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Pendidikan S1 UNIPI -->
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 ring-4 ring-slate-200"></span>
+                        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-wrap justify-between items-start gap-2">
+                                <h4 class="font-heading font-bold text-navy text-base">S1 Sistem Informasi — Universitas Insan Pembangunan Indonesia</h4>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">2022 – 2026</span>
+                            </div>
+                            <p class="mt-1.5 text-sm text-slate-600">
+                                <strong>IPK: 3,51 / 4,00</strong> • Fokus Tugas Akhir: Analisis sentimen media sosial terhadap aset kripto menggunakan <em>text mining</em> dan algoritma Naïve Bayes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Sertifikat & Penghargaan Resmi -->
+            <div>
+                <h3 class="font-heading text-lg font-bold text-navy mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-award text-amber-500"></i>
+                    <span>Penghargaan &amp; Sertifikat Resmi</span>
+                </h3>
+
+                <div class="space-y-6">
+                    <!-- Penghargaan 1: Juara 3 Lomba Proposal Ide Bisnis (NGE FRUIT) -->
+                    <div class="bg-white p-6 rounded-2xl border-2 border-amber-200/80 shadow-sm relative overflow-hidden">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase">Juara 3</span>
+                                    <span class="text-xs text-slate-500 font-medium">12 Januari 2026</span>
+                                </div>
+                                <h4 class="mt-1.5 font-heading font-bold text-navy text-base sm:text-lg leading-snug">
+                                    Lomba Proposal Ide Bisnis — Tim "NGE FRUIT"
+                                </h4>
+                                <p class="text-sm font-medium text-slate-700 mt-1">
+                                    Mata Kuliah Technopreneurship • Universitas Insan Pembangunan Indonesia (UNIPI), Tangerang
+                                </p>
+                                <p class="mt-2 text-xs text-slate-500">
+                                    Disahkan oleh Dosen Technopreneurship: <strong>Tonny Ari Wibowo, S.I.K., M.M.</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sertifikat 2: YEC Data Analyst BNSP Prep -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shrink-0 font-heading font-extrabold text-sm">
+                                YEC
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                                    <span class="bg-blue-50 text-royal px-2.5 py-0.5 rounded-full font-semibold">Sertifikat Penyelesaian</span>
+                                    <span>31 Oktober 2026</span>
+                                </div>
+                                <h4 class="mt-1.5 font-heading font-bold text-navy text-base leading-snug">
+                                    Kelas Data Analyst untuk Persiapan Sertifikasi BNSP
+                                </h4>
+                                <p class="text-sm font-medium text-royal mt-0.5">YEC.CO.ID (Yureka Edukasi Cipta)</p>
+                                <p class="text-xs text-slate-500 mt-1">No. Sertifikat: <strong>00175072</strong> • Durasi Program: 3 Jam</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">5 Kompetensi yang Dilatih:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">1. Pengetahuan Umum Data</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">2. Excel Basic Function</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">3. Python Basic Function</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">4. Business Intelligence</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">5. Menyusun Laporan Analisis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section id="kontak" class="bg-navy text-white py-16 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider">
+                Mari Terhubung
+            </span>
+            <h2 class="mt-4 font-heading text-2xl sm:text-4xl font-extrabold tracking-tight">
+                Tertarik Bekerja Sama atau Mengundang Wawancara?
+            </h2>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Saya siap berkontribusi pada posisi <strong>IT Support, Data Analyst, System/Admin Operasional, Quality Control, maupun Junior Web/App Developer</strong>. Silakan hubungi saya langsung melalui kontak di bawah ini.
+            </p>
+
+            <!-- Kartu Aksi Kontak Cepat (Email Saya, WhatsApp, GitHub - Tanpa LinkedIn) -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <!-- Email Saya -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="text-blue-400 text-lg mb-2"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="text-xs text-slate-400">Email Saya</div>
+                        <a href="mailto:ibnumaulandwip@gmail.com" class="text-sm font-semibold text-white hover:text-blue-300 transition-colors mt-0.5 block break-all">
+                            ibnumaulandwip@gmail.com
+                        </a>
+                    </div>
+                    <button onclick="copyText('ibnumaulandwip@gmail.com', 'Alamat email berhasil disalin!')" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-royal hover:bg-royalDark text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Email</span>
+                    </button>
+                </div>
+
+                <!-- WhatsApp / Telepon -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-lg mb-2"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="text-xs text-slate-400">WhatsApp / Telepon</div>
+                        <div class="text-sm font-semibold text-white mt-0.5">+62 851-3307-8960</div>
+                    </div>
+                    <a href="https://wa.me/6285133078960" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <span>Chat WhatsApp</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="text-slate-200 text-lg mb-2"><i class="fa-brands fa-github"></i></div>
+                        <div class="text-xs text-slate-400">GitHub</div>
+                        <div class="text-sm font-semibold text-white mt-0.5">github.com/IbnuKusnandar</div>
+                    </div>
+                    <a href="https://github.com/IbnuKusnandar" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <span>Buka GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <p>&copy; 2026 <span class="text-white font-semibold">Ibnu Maulana Dwi Putra</span>. Tangerang, Banten.</p>
+            <p class="text-slate-500">S1 Sistem Informasi • Universitas Insan Pembangunan Indonesia</p>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Proyek -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-6 sm:p-8">
+                <div class="flex justify-between items-start gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span id="modal-badge" class="px-3 py-1 rounded-full bg-blue-50 text-royal text-xs font-semibold">Kategori</span>
+                        <h3 id="modal-title" class="mt-2 font-heading text-xl sm:text-2xl font-extrabold text-navy">Judul Proyek</h3>
+                    </div>
+                    <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="p-2 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div id="modal-body" class="mt-5 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <!-- Konten diisi dinamis lewat JS -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                        Tutup Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ringkasan Profil ATS-Friendly -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-6 sm:p-8">
+                <div class="flex justify-between items-start gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-navy">Ibnu Maulana Dwi Putra</h3>
+                        <p class="text-sm text-royal font-semibold">S1 Sistem Informasi UNIPI (IPK 3.51) • IT Support, System &amp; Data</p>
+                    </div>
+                    <button onclick="closeCVModal()" aria-label="Tutup Ringkasan" class="p-2 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="mt-5 space-y-4 text-sm text-slate-700">
+                    <div>
+                        <h4 class="font-heading font-bold text-navy uppercase text-xs tracking-wider mb-1">Tentang Saya</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            Lulusan S1 Sistem Informasi Universitas Insan Pembangunan Indonesia (IPK 3,51) dengan pengalaman Quality Control Gudang di PT Kindalin, pemahaman pengembangan web &amp; aplikasi (HTML, CSS, JavaScript, Kotlin, Firebase Firestore), serta pengolahan data/sentimen teks menggunakan Naïve Bayes dan RapidMiner.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <h4 class="font-heading font-bold text-navy text-xs uppercase tracking-wider mb-2">Keahlian &amp; Tools</h4>
+                            <ul class="space-y-1 text-xs text-slate-600">
+                                <li>• HTML, CSS, JavaScript, Kotlin, VB.NET</li>
+                                <li>• Text Mining (Naïve Bayes), RapidMiner</li>
+                                <li>• Firebase Firestore, Microsoft Office</li>
+                                <li>• Penyusunan Alur Sistem &amp; Debugging AI</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <h4 class="font-heading font-bold text-navy text-xs uppercase tracking-wider mb-2">Sertifikat &amp; Prestasi</h4>
+                            <ul class="space-y-1 text-xs text-slate-600">
+                                <li>• Juara 3 Proposal Ide Bisnis "NGE FRUIT" (UNIPI, 2026)</li>
+                                <li>• Sertifikat Data Analyst YEC.CO.ID (No. 00175072)</li>
+                                <li>• Quality Control Gudang — PT Kindalin</li>
+                                <li>• HMSI UNIPI — Divisi Kominfo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="copyCVSummary()" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-royal text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Ringkasan Profil</span>
+                    </button>
+                    <button onclick="closeCVModal()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        const PHOTO_STORAGE_KEY = 'ibnu_portfolio_profile_photo_v1';
+
+        // Muat foto dari localStorage secara otomatis saat halaman dibuka / di-refresh
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+                if (savedPhoto) {
+                    const img = document.getElementById('profile-photo');
+                    img.onerror = null;
+                    img.src = savedPhoto;
+                    const resetBtn = document.getElementById('reset-photo-btn');
+                    if (resetBtn) resetBtn.classList.remove('hidden');
+                }
+            } catch (e) {
+                // Abaikan jika penyimpanan lokal dibatasi
+            }
+        });
+
+        // Fallback berjenjang: IMG_20260723_222824_3.jpg -> IMG_20260723_222824_2.jpg -> IMG_20260723_222824.jpg -> Avatar Formal Latar Merah
+        function handlePhotoFallback(imgElement) {
+            const step = Number(imgElement.dataset.fallbackStep || '0');
+            if (step === 0) {
+                imgElement.dataset.fallbackStep = '1';
+                imgElement.src = 'IMG_20260723_222824_2.jpg';
+                return;
+            }
+            if (step === 1) {
+                imgElement.dataset.fallbackStep = '2';
+                imgElement.src = 'IMG_20260723_222824.jpg';
+                return;
+            }
+            const svgAvatar = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                    <rect width="240" height="240" fill="#b91c1c"/>
+                    <circle cx="120" cy="88" r="40" fill="#f1c27d"/>
+                    <path d="M82 82c0-26 18-44 38-44s38 18 38 44c-8-12-22-16-38-16s-30 4-38 16z" fill="#0f172a"/>
+                    <path d="M45 235c8-48 36-72 75-72s67 24 75 72H45z" fill="#0f172a"/>
+                    <polygon points="120,163 102,163 114,205 126,205 138,163" fill="#ffffff"/>
+                    <polygon points="120,166 115,176 113,225 120,234 127,225 125,176" fill="#1e293b"/>
+                </svg>
+            `);
+            imgElement.onerror = null;
+            imgElement.src = svgAvatar;
+            const hint = document.getElementById('photo-hint');
+            if (hint) hint.classList.remove('hidden');
+        }
+
+        // Kompres dan simpan foto ke localStorage agar tidak hilang saat di-refresh
+        function previewUploadedPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 600;
+                    let width = tempImg.width;
+                    let height = tempImg.height;
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height = Math.round((height * maxSize) / width);
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width = Math.round((width * maxSize) / height);
+                            height = maxSize;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempImg, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+
+                    const img = document.getElementById('profile-photo');
+                    img.onerror = null;
+                    img.src = compressedDataUrl;
+
+                    try {
+                        localStorage.setItem(PHOTO_STORAGE_KEY, compressedDataUrl);
+                        const resetBtn = document.getElementById('reset-photo-btn');
+                        if (resetBtn) resetBtn.classList.remove('hidden');
+                        showToast('Foto profil tersimpan permanen di browser!');
+                    } catch (storageErr) {
+                        showToast('Foto dipasang (ukuran terlalu besar untuk penyimpanan lokal).');
+                    }
+
+                    const hint = document.getElementById('photo-hint');
+                    if (hint) hint.classList.add('hidden');
+                };
+                tempImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Hapus foto tersimpan di localStorage dan kembalikan ke file sumber default
+        function resetSavedPhoto() {
+            try {
+                localStorage.removeItem(PHOTO_STORAGE_KEY);
+            } catch (e) {}
+            const img = document.getElementById('profile-photo');
+            delete img.dataset.fallbackStep;
+            img.onerror = function() { handlePhotoFallback(this); };
+            img.src = 'IMG_20260723_222824_3.jpg';
+            const resetBtn = document.getElementById('reset-photo-btn');
+            if (resetBtn) resetBtn.classList.add('hidden');
+            showToast('Foto dikembalikan ke pengaturan default.');
+        }
+
+        // Data Detail Proyek untuk Modal
+        const projectDetails = {
+            sentiment: {
+                badge: 'Tugas Akhir S1 • Data Analytics & Text Mining',
+                title: 'Analisis Sentimen Media Sosial Terhadap Aset Kripto (Algoritma Naïve Bayes)',
+                html: `
+                    <p><strong>Deskripsi Proyek:</strong> Penelitian Tugas Akhir pada program studi S1 Sistem Informasi UNIPI yang berfokus pada pengolahan opini masyarakat di media sosial terkait aset kripto untuk menghasilkan klasifikasi sentimen berbasis data.</p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-heading font-bold text-navy text-sm">Tahapan &amp; Perangkat yang Digunakan:</h4>
+                        <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-600">
+                            <li><strong>Pengumpulan &amp; Pembersihan Data:</strong> Preprocessing teks (pembersihan karakter, tokenisasi, penyaringan kata) untuk menyiapkan dataset siap latih.</li>
+                            <li><strong>Pemodelan Klasifikasi:</strong> Implementasi algoritma <strong>Naïve Bayes</strong> menggunakan <strong>RapidMiner</strong> dan <strong>Python</strong>.</li>
+                            <li><strong>Evaluasi &amp; Pelaporan:</strong> Mengukur kinerja klasifikasi sentimen dan menyusun laporan hasil analisis secara sistematis.</li>
+                        </ol>
+                    </div>
+                `
+            },
+            ngefruit: {
+                badge: 'Prestasi Akademik • Juara 3 UNIPI (12 Januari 2026)',
+                title: 'Proposal Ide Bisnis "NGE FRUIT" — Mata Kuliah Technopreneurship',
+                html: `
+                    <p><strong>Pencapaian:</strong> Meraih penghargaan sebagai <strong>Juara 3</strong> pada lomba proposal ide bisnis dalam mata kuliah Technopreneurship di <strong>Universitas Insan Pembangunan Indonesia (UNIPI)</strong>, Tangerang (12 Januari 2026).</p>
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-heading font-bold text-amber-900 text-sm">Rincian Sertifikat Penghargaan:</h4>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm text-amber-900/90">
+                            <li><strong>Nama Tim / Proyek:</strong> NGE FRUIT</li>
+                            <li><strong>Peringkat:</strong> Juara 3 Lomba Proposal Ide Bisnis</li>
+                            <li><strong>Institusi:</strong> Universitas Insan Pembangunan Indonesia (UNIPI)</li>
+                            <li><strong>Dosen Pengampu:</strong> Tonny Ari Wibowo, S.I.K., M.M.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            webapp: {
+                badge: 'Web & Mobile Development • Sistem Informasi',
+                title: 'Pengembangan Proyek Web & Aplikasi Mobile Dasar',
+                html: `
+                    <p><strong>Deskripsi Proyek:</strong> Membangun berbagai purwarupa antarmuka web dan aplikasi mobile dasar dengan alur sistem yang terstruktur dan mudah digunakan.</p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-heading font-bold text-navy text-sm">Cakupan Teknis:</h4>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-600">
+                            <li><strong>Pengembangan Web:</strong> Penyusunan struktur halaman responsif dan interaktivitas menggunakan <strong>HTML, CSS, dan JavaScript</strong>.</li>
+                            <li><strong>Aplikasi Mobile &amp; Desktop:</strong> Pengembangan logika dasar menggunakan <strong>Kotlin</strong> dan <strong>VB.NET</strong>.</li>
+                            <li><strong>Basis Data &amp; Debugging:</strong> Integrasi penyimpanan cloud <strong>Firebase Firestore</strong> serta penyusunan &amp; <em>debugging</em> kode secara terstruktur berbantuan AI.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filter Kategori Proyek
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-white', 'text-navy', 'shadow-sm');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-white', 'text-navy', 'shadow-sm');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Kontrol Modal Detail Proyek
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = data.html;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Kontrol Modal Ringkasan Profil
+        function openCVModal() {
+            const modal = document.getElementById('cv-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCVModal() {
+            const modal = document.getElementById('cv-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.addEventListener('click', (e) => {
+            const projectModal = document.getElementById('project-modal');
+            const cvModal = document.getElementById('cv-modal');
+            if (e.target === projectModal) closeProjectModal();
+            if (e.target === cvModal) closeCVModal();
+        });
+
+        // Fungsi Salin ke Clipboard
+        function copyText(text, message) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(message);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+        }
+
+        function copyCVSummary() {
+            const summary = `Ibnu Maulana Dwi Putra — Fresh Graduate S1 Sistem Informasi UNIPI (IPK 3.51) | IT Support, System & Data. Keahlian: HTML, CSS, JavaScript, Kotlin, VB.NET, Text Mining (Naïve Bayes), RapidMiner, Firebase Firestore, Microsoft Office. Prestasi & Sertifikat: Juara 3 Proposal Ide Bisnis NGE FRUIT (UNIPI, 2026), Sertifikat Data Analyst YEC.CO.ID (No. 00175072). Pengalaman: Quality Control Gudang PT Kindalin, HMSI UNIPI. Kontak: ibnumaulandwip@gmail.com | +6285133078960 | github.com/IbnuKusnandar`;
+            copyText(summary, 'Ringkasan profil berhasil disalin!');
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
